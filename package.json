@@ -1,0 +1,10 @@
+{
+  "name": "mashmoji",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A playful emoji mixer and static JSON/JavaScript API",
+  "scripts": {
+    "check": "node scripts/sanity.mjs"
+  }
+}

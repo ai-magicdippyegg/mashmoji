@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171522">
+  <meta name="description" content="Mashmoji is a playful emoji mixer. Pick two emojis, make a mash-up, and save your sticker.">
+  <title>Mashmoji — two emojis, one wonderfully weird idea</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Mashmoji home"><span class="brand-mark"><i>🐱</i><i>🍓</i></span><span>MASHMOJI<span class="brand-dot">.</span></span></a>
+    <nav><a class="nav-link active" href="./">Mixer</a><a class="nav-link" href="./api/">API <span class="tiny-arrow">↗</span></a></nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="intro">
+      <div class="eyebrow"><span class="live-dot"></span> THE LITTLE EMOJI LAB</div>
+      <h1>Two emojis.<br><span>One new thing.</span></h1>
+      <p class="intro-copy">Pick two favourites and mash them together. The results are scientifically questionable and extremely important.</p>
+    </section>
+
+    <section class="workbench" aria-label="Emoji mixer">
+      <div class="mixer-panel">
+        <div class="panel-heading"><div><span class="section-kicker">01 / THE INGREDIENTS</span><h2>Choose your duo</h2></div><span class="counter" id="pickedCount">0 / 2</span></div>
+        <div class="slots">
+          <button class="slot selected" id="leftSlot" data-slot="left" type="button"><span class="slot-label">EMOJI ONE</span><span class="slot-emoji" id="leftPreview">＋</span><span class="slot-hint" id="leftHint">Pick an emoji</span></button>
+          <div class="plus">+</div>
+          <button class="slot" id="rightSlot" data-slot="right" type="button"><span class="slot-label">EMOJI TWO</span><span class="slot-emoji" id="rightPreview">＋</span><span class="slot-hint" id="rightHint">Pick an emoji</span></button>
+        </div>
+        <div class="picker-head"><label for="emojiSearch">THE EMOJI DRAWER</label><span id="emojiCount">Loading…</span></div>
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="emojiSearch" type="search" placeholder="Search cats, food, space…" autocomplete="off"></div>
+        <div class="category-row" id="categories" aria-label="Filter by category"></div>
+        <div class="emoji-grid" id="emojiGrid" aria-live="polite"></div>
+        <p class="picker-foot">Tip: choose a slot above, then tap an emoji to fill it.</p>
+      </div>
+
+      <div class="result-panel">
+        <div class="panel-heading"><div><span class="section-kicker">02 / THE CREATION</span><h2>Your masterpiece</h2></div><span class="recipe-tag" id="recipeTag">WAITING FOR INPUT</span></div>
+        <div class="sticker-card" id="stickerCard">
+          <div class="sticker-sparkle sparkle-one">✳</div><div class="sticker-sparkle sparkle-two">✦</div>
+          <div class="sticker" id="sticker" aria-label="Your emoji mash-up"><span class="sticker-placeholder">?</span></div>
+          <div class="sticker-caption">MADE IN THE MASHMOJI LAB</div>
+        </div>
+        <div class="result-copy"><h3 id="resultName">The mystery mash-up</h3><p id="resultDescription">Choose two emojis and let the kitchen do its thing.</p></div>
+        <div class="action-row">
+          <button class="button button-primary" id="downloadButton" disabled><span>↓</span> Save sticker</button>
+          <button class="button button-secondary" id="copyButton" disabled>Copy combo</button>
+        </div>
+        <div class="quick-actions"><button id="randomButton" type="button">✧ Surprise me</button><button id="swapButton" type="button">⇄ Swap</button><button id="clearButton" type="button">↺ Clear</button></div>
+        <p class="micro-note">Mashmoji makes original layered emoji compositions. Your browser's emoji font affects how they look.</p>
+      </div>
+    </section>
+    <footer class="footer"><span>Made for the love of weird little combinations.</span><a href="./api/">Explore the API <span>↗</span></a></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

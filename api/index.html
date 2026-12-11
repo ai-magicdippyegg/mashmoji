@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171522">
+  <title>Mashmoji API — docs & playground</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../"><span class="brand-mark"><i>🐱</i><i>🍓</i></span><span>MASHMOJI<span class="brand-dot">.</span></span></a><nav><a class="nav-link" href="../">Mixer</a><a class="nav-link active" href="./">API <span class="tiny-arrow">↗</span></a></nav></header>
+  <main class="api-wrap">
+    <section class="api-hero"><div class="eyebrow"><span class="live-dot"></span> FOR CURIOUS LITTLE DEVELOPERS</div><h1>Meet the <span>Mashmoji API.</span></h1><p>A tiny, static-friendly API for emoji mash-ups. Browse the public JSON data or load the JavaScript helper to combine any two emojis in your own project.</p></section>
+    <section class="api-grid">
+      <article class="api-card"><span class="method">GET · JSON</span><h2>Emoji catalogue</h2><p>All supported emojis, their labels, categories and search keywords.</p><a class="endpoint" href="./v1/emojis.json">/api/v1/emojis.json ↗</a></article>
+      <article class="api-card"><span class="method">GET · JSON</span><h2>Combination recipes</h2><p>The curated pair recipes, including their names, descriptions and visual layouts.</p><a class="endpoint" href="./v1/combinations.json">/api/v1/combinations.json ↗</a></article>
+      <article class="api-card"><span class="method">GET · JSON</span><h2>Health check</h2><p>A simple static response to check that the published API files are reachable.</p><a class="endpoint" href="./v1/health.json">/api/v1/health.json ↗</a></article>
+      <article class="api-card"><span class="method">JAVASCRIPT · ESM</span><h2>Combination helper</h2><p>Use the helper in a browser or a JavaScript project. It returns a curated recipe when one exists, or a deterministic fallback mash-up.</p><a class="endpoint" href="./v1/mashmoji.js">/api/v1/mashmoji.js ↗</a></article>
+      <article class="api-card wide"><span class="method">LIVE PLAYGROUND</span><h2>Try a combination</h2><p>Choose two emojis and inspect the exact JSON object returned by the helper.</p>
+        <div class="tester"><select id="apiLeft" aria-label="First emoji"></select><select id="apiRight" aria-label="Second emoji"></select><button id="tryCombine" type="button">Combine ↗</button></div>
+        <pre class="api-output" id="apiOutput">Loading the Mashmoji helper…</pre>
+      </article>
+      <article class="api-card wide"><span class="method">QUICK START</span><h2>Use it in your own page</h2><p>Import the helper from the published site. The public GitHub Pages URL can be used as the base path for these files.</p>
+        <pre>import { combine, getEmojis, getCombinations } from 'https://YOUR-USERNAME.github.io/YOUR-REPO/api/v1/mashmoji.js';
+
+const [emojis, recipes] = await Promise.all([
+  getEmojis(),
+  getCombinations()
+]);
+
+const result = combine('🐱', '🍓', recipes);
+console.log(result.name, result.description);</pre>
+      </article>
+    </section>
+    <p class="api-footer">Hosting note: GitHub Pages serves static files, not server-side functions. These JSON files and the JavaScript helper are the public API; the helper performs the live combination in the caller's browser. <a href="../">Back to the mixer ↗</a></p>
+  </main>
+  <script type="module" src="./playground.js"></script>
+</body></html>

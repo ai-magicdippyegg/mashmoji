@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "service": "Mashmoji API",
+  "version": "1.0.0",
+  "hosting": "static",
+  "message": "The mash-up kitchen is open."
+}
